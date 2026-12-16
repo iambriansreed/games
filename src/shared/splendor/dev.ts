@@ -19,8 +19,8 @@ export interface SplendorScenario {
 
 /**
  * Pin a scenario to a deterministic seat 0 opening, past the first round — every
- * scenario depicts a game already under way, so the opening-round skip offer
- * shouldn't appear and the final round should end on a predictable seat.
+ * scenario depicts a game already under way, so the final round should end on a
+ * predictable seat.
  */
 function midGame(state: SplendorState): void {
     state.startSeat = 0;

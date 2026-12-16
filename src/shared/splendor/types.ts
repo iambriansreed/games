@@ -76,6 +76,4 @@ export type SplendorAction =
     | { type: 'take'; gems: Gem[]; returns?: Gem[] }
     | { type: 'reserve'; cardId?: string; level?: Level; returns?: Gem[] }
     | { type: 'buy'; cardId: string }
-    | { type: 'chooseNoble'; nobleId: string }
-    /** Pass without acting — only legal on your opening turn (see canSkip). */
-    | { type: 'skip' };
+    | { type: 'chooseNoble'; nobleId: string };

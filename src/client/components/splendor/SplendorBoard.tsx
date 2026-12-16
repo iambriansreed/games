@@ -20,7 +20,7 @@ import {
     SplendorPlayer,
     SplendorState,
 } from '../../../shared/splendor/types';
-import { bonuses, canAfford, canSkip, isHidden, TOKEN_LIMIT, totalTokens } from './logic';
+import { bonuses, canAfford, isHidden, TOKEN_LIMIT, totalTokens } from './logic';
 import { api } from '../../api';
 import { navigate } from '../../router';
 import { playSfx } from '../../sfx';
@@ -86,9 +86,6 @@ export function SplendorBoard({
     const pendingNoble = state.pendingNoble;
     const mustChooseNoble = pendingNoble != null && pendingNoble.seat === mySeat;
     const canAct = isMyTurn && pendingNoble == null;
-    // Passing is offered only on your opening turn, which — with the randomised
-    // starting seat — keeps the same players from always committing first.
-    const canSkipNow = canAct && canSkip(state);
 
     const [picks, setPicks] = useState<Gem[]>([]);
     const [menu, setMenu] = useState<{
@@ -843,7 +840,7 @@ export function SplendorBoard({
     }
 
     return (
-        <div className={`splendor-board ${iLost ? 'board-lost' : ''}`}>
+        <div className="splendor-board">
             <div className="fly-layer" ref={flyLayerRef} />
             {rainbow && <RainbowArc key={rainbow.key} count={rainbow.count} />}
             {replay && (
@@ -881,9 +878,6 @@ export function SplendorBoard({
                         <div className="turn-flash-text">
                             {turnFlash.mine ? 'Your turn' : `${turnFlash.name}’s turn`}
                         </div>
-                        {turnFlash.mine && canSkipNow && (
-                            <div className="turn-flash-sub">Opening round — you may pass</div>
-                        )}
                         {turnFlash.mine && (
                             <div className="turn-flash-actions">
                                 <button
@@ -898,19 +892,6 @@ export function SplendorBoard({
                                 {replayMoves > 0 && (
                                     <button className="token-btn turn-flash-replay" onClick={startReplay}>
                                         ↺ Replay last {replayMoves === 1 ? 'move' : `${replayMoves} moves`}
-                                    </button>
-                                )}
-                                {canSkipNow && (
-                                    <button
-                                        className="token-btn turn-flash-skip"
-                                        onClick={() => {
-                                            playSfx('ui-tap');
-                                            setTurnFlash(null);
-                                            reset();
-                                            dispatch({ type: 'skip' });
-                                        }}
-                                    >
-                                        Skip turn
                                     </button>
                                 )}
                             </div>

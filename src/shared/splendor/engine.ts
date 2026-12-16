@@ -236,16 +236,6 @@ function finishGame(state: SplendorState): void {
 // Action application
 // ---------------------------------------------------------------------------
 
-/**
- * Whether the seat to move may pass instead of acting. Only on a player's very
- * first turn — turns 1..n are exactly one opening turn each — which, together
- * with the randomised starting seat, keeps the same players from always being
- * forced to commit first.
- */
-export function canSkip(state: SplendorState): boolean {
-    return !state.winnerId && state.pendingNoble == null && state.turn <= state.players.length;
-}
-
 export function applyAction(
     prev: SplendorState,
     playerId: string,
@@ -288,10 +278,6 @@ export function applyAction(
             break;
         case 'buy':
             buyCard(state, player, action.cardId);
-            break;
-        case 'skip':
-            if (!canSkip(state)) throw new Error('You can only skip your first turn');
-            state.log.push(`${shortId(player.id)} skipped their first turn`);
             break;
         case 'chooseNoble':
             throw new Error('No noble to choose right now');

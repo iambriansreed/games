@@ -107,7 +107,7 @@ function buildSteps(meId: string): AnimStep[] {
         const s = createInitialState([meId, BOT_ID], ISO);
         s.startSeat = 0;
         s.current = 0; // your turn by default
-        s.turn = 3; // past the opening round, so no skip offer clutters the frames
+        s.turn = 3; // past the opening round, as in a game under way
         return s;
     };
 

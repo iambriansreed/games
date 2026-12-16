@@ -1179,6 +1179,9 @@
 
     /* Game-over overlay */
 
+    /* One plain wash for every result. No backdrop-filter: iOS Safari smears the
+       whole board behind a blurred fixed overlay, and win and loss should sit on
+       the same background anyway. */
     .game-over {
         position: fixed;
         inset: 0;
@@ -1187,17 +1190,8 @@
         align-items: center;
         justify-content: center;
         padding: 24px;
+        background: rgba(8, 10, 14, 0.62);
         animation: game-over-fade 0.6s ease forwards;
-    }
-
-    .game-over--loss {
-        background: rgba(5, 6, 8, 0.74);
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-    }
-
-    .game-over--win {
-        background: rgba(8, 10, 14, 0.55);
     }
 
     .confetti-layer {
@@ -1266,12 +1260,6 @@
     .game-over-leave {
         background: #353a45;
         color: #e7e3d8;
-    }
-
-    /* Loser's board drains to greyscale behind the overlay. */
-    .board-lost .device {
-        filter: grayscale(1) brightness(0.5);
-        transition: filter 1.3s ease;
     }
 
     /* Theme + layout overrides. These come last in the root, so they win over the
@@ -1541,16 +1529,6 @@
         color: #e7e3d8;
     }
 
-    /* Opening-round pass offer, called out under the gold "Your turn" label in a
-       cooler colour so it reads as a second, optional path rather than a warning. */
-    .turn-flash-sub {
-        font-size: 14px;
-        font-weight: 600;
-        text-align: center;
-        color: #93bcec;
-        animation: turn-flash-pop-enter 0.4s cubic-bezier(0.34, 1.4, 0.5, 1) 0.04s both;
-    }
-
     .turn-flash-actions {
         display: flex;
         flex-wrap: wrap;
@@ -1577,18 +1555,6 @@
         background: #353a45;
         color: #e7e3d8;
         animation: turn-flash-pop-enter 0.45s cubic-bezier(0.34, 1.4, 0.5, 1) 0.08s both;
-    }
-
-    /* Passing is the alternative to playing, so it takes the blue against the
-       gold Continue rather than competing with it. */
-    .turn-flash-skip {
-        margin: 0;
-        min-width: 150px;
-        padding: 12px 24px;
-        font-size: 15px;
-        background: var(--gem-blue);
-        color: #f2f0ea;
-        animation: turn-flash-pop-enter 0.45s cubic-bezier(0.34, 1.4, 0.5, 1) 0.1s both;
     }
 }
 
